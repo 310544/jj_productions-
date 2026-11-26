@@ -250,6 +250,11 @@ export default function DetallePrenda() {
         <h2 className="text-xl font-bold text-text-primary mt-1">
           {prenda.nombre}
         </h2>
+        {prenda.talla && (
+          <p className="text-sm font-semibold mt-1" style={{ color: 'var(--text-secondary)' }}>
+            Talla {prenda.talla}
+          </p>
+        )}
         {prenda.precio > 0 && (
           <p className="text-sm font-medium mt-1" style={{ color: 'var(--accent)' }}>
             {prenda.precio.toLocaleString('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 })} / alquiler

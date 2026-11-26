@@ -148,6 +148,11 @@ export default function GarmentCard({ prenda, onSelect }: Props) {
         <p className="text-base font-bold truncate text-text-primary leading-snug">
           {prenda.nombre}
         </p>
+        {prenda.talla && (
+          <p className="text-sm font-semibold" style={{ color: 'var(--text-secondary)' }}>
+            Talla {prenda.talla}
+          </p>
+        )}
         {prenda.precio > 0 && (
           <p className="text-lg font-extrabold mt-0.5" style={{ color: 'var(--accent-dark)' }}>
             ${prenda.precio.toLocaleString('es-CO')}

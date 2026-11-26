@@ -34,6 +34,7 @@ export default function AgregarPrenda({ inPopup, onClose }: Props = {}) {
   const [tipo, setTipo] = useState('')
   const [codigo, setCodigo] = useState('')
   const [descripcion, setDescripcion] = useState('')
+  const [talla, setTalla] = useState('')
   const [cantidad, setCantidad] = useState('1')
   const [categoria, setCategoria] = useState<Categoria | ''>('')
   const esAccesorio = categoria === 'Accesorios'
@@ -129,6 +130,8 @@ export default function AgregarPrenda({ inPopup, onClose }: Props = {}) {
       precio: 0, // los trajes no tienen precio fijo: se pone en cada factura
       categoria: categoria as Categoria,
       cantidad: esAccesorio ? Math.max(1, parseInt(cantidad) || 1) : 1,
+      // Solo se envía si se llenó (así no falla si la columna aún no existe)
+      ...(talla.trim() ? { talla: talla.trim() } : {}),
     })
 
     setSaving(false)
@@ -385,6 +388,20 @@ export default function AgregarPrenda({ inPopup, onClose }: Props = {}) {
               style={inputStyle}
             />
           </div>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-text-secondary mb-1.5">
+            Talla (opcional)
+          </label>
+          <input
+            type="text"
+            value={talla}
+            onChange={(e) => setTalla(e.target.value.toUpperCase())}
+            placeholder="Ej: 38, M, 10"
+            className="w-full rounded-[12px] px-4 py-3 text-base text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-2 focus:ring-accent/40"
+            style={inputStyle}
+          />
         </div>
 
         <div>

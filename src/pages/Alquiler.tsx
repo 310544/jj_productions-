@@ -1065,7 +1065,7 @@ export default function Alquiler({ inPopup, onClose, editRentalId, onSaved }: Pr
                   <p className="text-sm font-medium text-text-primary truncate">
                     {item.prenda.codigo}
                   </p>
-                  <p className="text-xs text-text-tertiary truncate">{item.prenda.nombre}</p>
+                  <p className="text-xs text-text-tertiary truncate">{item.prenda.nombre}{item.prenda.talla ? ` · Talla ${item.prenda.talla}` : ''}</p>
                 </div>
                 {/* Toggle alquiler/venta */}
                 <div
@@ -1182,7 +1182,7 @@ export default function Alquiler({ inPopup, onClose, editRentalId, onSaved }: Pr
                     className="w-full text-left px-4 py-2.5 text-sm hover:brightness-125 transition-all flex items-center justify-between"
                   >
                     <span className="text-text-primary font-medium">{g.codigo}</span>
-                    <span className="text-text-tertiary text-xs">{g.nombre}</span>
+                    <span className="text-text-tertiary text-xs">{g.nombre}{g.talla ? ` · Talla ${g.talla}` : ''}</span>
                   </button>
                 ))}
               </div>

@@ -33,6 +33,7 @@ export default function GarmentModal({ prenda: initialPrenda, onClose, onDelete 
   const [editing, setEditing] = useState(false)
   const [editCodigo, setEditCodigo] = useState(initialPrenda.codigo)
   const [editNombre, setEditNombre] = useState(initialPrenda.nombre)
+  const [editTalla, setEditTalla] = useState(initialPrenda.talla || '')
   const [editPrecio, setEditPrecio] = useState(String(initialPrenda.precio || ''))
   const [editCategoria, setEditCategoria] = useState<Categoria | ''>(initialPrenda.categoria || '')
   const [editImagen, setEditImagen] = useState<File | null>(null)
@@ -50,6 +51,7 @@ export default function GarmentModal({ prenda: initialPrenda, onClose, onDelete 
     setPrenda(initialPrenda)
     setEditCodigo(initialPrenda.codigo)
     setEditNombre(initialPrenda.nombre)
+    setEditTalla(initialPrenda.talla || '')
     setEditPrecio(String(initialPrenda.precio || ''))
     setEditCategoria(initialPrenda.categoria || '')
     setEditing(false)
@@ -100,6 +102,8 @@ export default function GarmentModal({ prenda: initialPrenda, onClose, onDelete 
         precio,
         categoria: editCategoria || null,
         imagen_url,
+        // Solo se envía si hay talla nueva o se borró una existente
+        ...((editTalla.trim() || prenda.talla) ? { talla: editTalla.trim() || null } : {}),
       })
       .eq('id', prenda.id)
 
@@ -115,6 +119,7 @@ export default function GarmentModal({ prenda: initialPrenda, onClose, onDelete 
       nombre: editNombre.trim(),
       precio,
       categoria: editCategoria || undefined,
+      talla: editTalla.trim() || null,
       imagen_url,
     })
     setEditing(false)
@@ -353,6 +358,17 @@ export default function GarmentModal({ prenda: initialPrenda, onClose, onDelete 
               />
             </div>
             <div>
+              <label className="text-xs text-text-tertiary">Talla</label>
+              <input
+                type="text"
+                value={editTalla}
+                onChange={(e) => setEditTalla(e.target.value.toUpperCase())}
+                placeholder="Ej: 38, M, 10"
+                className="w-full rounded-[12px] px-4 py-2.5 text-sm text-text-primary mt-1 focus:outline-none focus:ring-2 focus:ring-accent/40"
+                style={inputStyle}
+              />
+            </div>
+            <div>
               <label className="text-xs text-text-tertiary">Precio</label>
               <input
                 type="text"
@@ -389,6 +405,9 @@ export default function GarmentModal({ prenda: initialPrenda, onClose, onDelete 
           <div>
             <p className="text-sm font-medium text-text-tertiary tracking-wide">{prenda.codigo}</p>
             <h2 className="text-xl font-bold text-text-primary mt-1">{prenda.nombre}</h2>
+            {prenda.talla && (
+              <p className="text-sm font-semibold mt-1" style={{ color: 'var(--text-secondary)' }}>Talla {prenda.talla}</p>
+            )}
             {prenda.precio > 0 && (
               <p className="text-sm font-medium mt-1" style={{ color: 'var(--accent)' }}>
                 {prenda.precio.toLocaleString('es-CO', { style: 'currency', currency: 'COP' })} / alquiler

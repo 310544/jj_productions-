@@ -152,3 +152,6 @@ CREATE INDEX IF NOT EXISTS idx_gastos_fecha ON gastos(fecha);
 -- rental_items.cantidad = unidades vendidas en esa línea de la factura.
 ALTER TABLE garments ADD COLUMN IF NOT EXISTS cantidad INTEGER NOT NULL DEFAULT 1;
 ALTER TABLE rental_items ADD COLUMN IF NOT EXISTS cantidad INTEGER NOT NULL DEFAULT 1;
+
+-- 13. Talla de la prenda (opcional: ej 38, M, 10)
+ALTER TABLE garments ADD COLUMN IF NOT EXISTS talla TEXT;
